@@ -1,0 +1,46 @@
+from Hangman import ahorcado
+import json
+import random
+
+def obtener_Palabras(level) -> tuple[str,str]:
+    with open(f"niveles/{level}.json", "r", encoding= "utf-8") as file:
+        data = json.load(file)
+    seleccion = random.choice(data["words"])
+    return seleccion["word"], seleccion["clue"]
+
+
+def main():
+    while True:
+        especial = False
+        opc = input("==========AHORCADO==========\nSelecciona una dificultad o presiona x para salir\n  1)Fácil  2)Media  3)Dificil\n\n->")
+        match opc.lower():
+            
+            case "1" | "facil" | "fácil":
+                palabra, pista = obtener_Palabras("ez")
+                dificultad = "FACIL"
+            
+            case "2" | "medio" | "moderado" | "mediana" | "mediano":
+                palabra, pista = obtener_Palabras("mdm")
+                dificultad = "MEDIA"
+            
+            case "3" | "dificil" | "difícil":
+                palabra, pista = obtener_Palabras("hrd")
+                dificultad = "DIFICIL"
+            
+            case "4" | "secret" | "secreto":
+                palabra, pista = obtener_Palabras("secret")
+                dificultad = "ESPECIAL"
+                especial = True
+            
+            case "x":
+                break
+
+            case _:
+                print("Opcion invalida")
+
+        #print(palabra,pista)
+        #Construir el objeto
+        #ahorcado(palabra, pista, especial, dificultad)
+
+if __name__ == "__main__":
+    main()
