@@ -42,7 +42,7 @@ class ahorcado:
         strikes = 0
         victory = False
         while strikes < intentos and victory == False :
-            print(f"=============Bienvenido a ahorcado categoria{self.__dificultad}==============\n    TIENES {strikes} STRIKES")
+            print(f"=============Bienvenido a ahorcado categoria {self.__dificultad}==============\n    TIENES {strikes} STRIKES")
             print(dibujo[strikes])
             strikes=strikes+1
         if victory == True:
