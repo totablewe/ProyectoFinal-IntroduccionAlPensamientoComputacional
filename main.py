@@ -12,6 +12,10 @@ def obtener_Palabras(level) -> tuple[str,str]:
 def main():
     while True:
         especial = False
+        palabra = None
+        pista = None
+        dificultad = None
+
         opc = input("==========AHORCADO==========\nSelecciona una dificultad o presiona x para salir\n  1)Fácil  2)Media  3)Dificil\n\n->")
         match opc.lower():
             
@@ -39,8 +43,11 @@ def main():
                 print("Opcion invalida")
 
         #print(palabra,pista)
-        #Construir el objeto
+        #print(palabra, len(palabra))
+        
         #ahorcado(palabra, pista, especial, dificultad)
+        play = ahorcado(palabra, pista, especial, dificultad)
+        play.jugar()
 
 if __name__ == "__main__":
     main()
