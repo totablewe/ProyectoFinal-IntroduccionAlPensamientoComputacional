@@ -1,3 +1,4 @@
+from Array import array
 from Dibujos import escoger_Dibujo
 import Dibujos
 class ahorcado:
@@ -41,10 +42,66 @@ class ahorcado:
         intentos = len(dibujo)
         strikes = 0
         victory = False
+        largo_Palabra = len(self.__palabra)
+
+        #Creacion de los arreglos
+        #MASTER: es el arreglo de la palabra compelta
+        #USER: es donde se muestran las letras que el usuario ya lleno
+        #LETTR: el arreglo que guarda que letras ya han sido usadas
+        master = array(largo_Palabra)
+        for i in range(largo_Palabra):
+            master[i] = self.__palabra[i]
+
+        user = array(largo_Palabra)
+        for j in range(largo_Palabra):
+            user[j] = "_"
+
+        
         while strikes < intentos and victory == False :
-            print(f"=============Bienvenido a ahorcado categoria {self.__dificultad}==============\n    TIENES {strikes} STRIKES")
+            match = False
+            print(f"=============Ahorcado categoria {self.__dificultad}==============\n    TIENES {strikes} STRIKES")
             print(dibujo[strikes])
+            #print(master.__str__())
+            print(user.__str__())
+            if strikes >= 3:
+                print(f"   \n\nPISTA: {self.__pista}\n\n")
+            letra = input("Ingresar una letra u oracion (si es una oracion se evalua toda la oración no letra por letra)\n  ->")
+
+            if letra == None:
+                print("Ingresar letra u oracion")
+            elif len(letra) == 1:
+                for l in range(largo_Palabra):
+                    if letra == master[l]:
+                        match = True
+                        user[l] = letra
+                if match == False:
+                    strikes=strikes+1
+            else:
+                user = master
+
+            if user == master:
+                victory = True
+
+        if victory == True:
+            print("Ganaste", self.__palabra)
+        else:
+            print("Perdiste", self.__palabra)
+
+
+
+
+
             strikes=strikes+1
+        
+
+
+
+
+
+
+
+
+
         if victory == True:
             print(f"\n\nFELICIDADES GANASTE")
         else:
