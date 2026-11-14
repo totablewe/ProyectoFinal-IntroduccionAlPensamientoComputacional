@@ -39,6 +39,9 @@ def main():
             case "x":
                 break
 
+            case "\r":
+                print("Opcion invalida")
+
             case _:
                 print("Opcion invalida")
 
