@@ -15,6 +15,7 @@ def main():
         palabra = None
         pista = None
         dificultad = None
+        ready = False
 
         opc = input("==========AHORCADO==========\nSelecciona una dificultad o presiona x para salir\n  1)Fácil  2)Media  3)Dificil\n\n->")
         match opc.lower():
@@ -40,17 +41,18 @@ def main():
                 break
 
             case "\r":
-                print("Opcion invalida")
+                print("Opcion invalida 1 ")
 
             case _:
-                print("Opcion invalida")
+                print("Opcion invalida 2")
 
         #print(palabra,pista)
         #print(palabra, len(palabra))
         
         #ahorcado(palabra, pista, especial, dificultad)
-        play = ahorcado(palabra, pista, especial, dificultad)
-        play.jugar()
+        if ready == True:
+            play = ahorcado(palabra, pista, especial, dificultad)
+            play.jugar()
 
 if __name__ == "__main__":
     main()
