@@ -64,10 +64,14 @@ class ahorcado:
 
         lettr = list()
         wordz = list()
-
+        iterador = 0
         while strikes < intentos and victory == False :
             match = False
             print(f"=============Ahorcado categoria {self.__dificultad}==============\n    TIENES {strikes} STRIKES")
+            # DEBUG
+            iterador = iterador + 1 
+            print(f"<<<DEBUG>>>\nIntentos {intentos} |Vicoria {victory} |Ciclos {iterador} |Palabra {self.__palabra} |Etapa del dibujo{strikes}")
+
             print(dibujo[strikes])
             #print(master.__str__())
             print(user.__str__())
@@ -79,8 +83,7 @@ class ahorcado:
                 print("".join(wordz))
             if strikes >= 3:
                 print(f"\n  PISTA: {self.__pista}\n")
-            letra = input("Ingresar una letra u oracion (si es una oracion se evalua toda la oración no letra por letra)\n  ->")
-            letra.strip() 
+            letra = input("Ingresar una letra u oracion (si es una oracion se evalua toda la oración no letra por letra)\n  ->").strip()
             # Verifica si el usuario no ingreso nada
             if not letra:
                 print("No se detecto ningun input. Ingresar letra u oracion")
@@ -93,8 +96,9 @@ class ahorcado:
                         user[l] = letra
                         if not any(letra == elemento.replace(CORRECTO, "").replace(RESET, "").replace(INCORRECTO, "") for elemento in lettr): 
                             lettr.append(f"{CORRECTO}{letra}{RESET}")
-                        if user == master:
-                            victory = False
+                        if all(user[i] == master[i] for i in range(largo_Palabra)):
+                        #if user == master:
+                            victory = True
                 if match == False:
                     if not any(letra == elemento.replace(CORRECTO, "").replace(RESET, "").replace(INCORRECTO, "") for elemento in lettr):
                         lettr.append(f"{INCORRECTO}{letra}{RESET}")
