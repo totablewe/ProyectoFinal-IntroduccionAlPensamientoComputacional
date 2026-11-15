@@ -69,8 +69,8 @@ class ahorcado:
             match = False
             print(f"=============Ahorcado categoria {self.__dificultad}==============\n    TIENES {strikes} STRIKES")
             # DEBUG
-            iterador = iterador + 1 
-            print(f"<<<DEBUG>>>\nIntentos {intentos} |Vicoria {victory} |Ciclos {iterador} |Palabra {self.__palabra} |Etapa del dibujo{strikes}")
+            #iterador = iterador + 1 
+            #print(f"<<<DEBUG>>>\nIntentos {intentos} |Vicoria {victory} |Ciclos {iterador} |Palabra {self.__palabra} |Etapa del dibujo{strikes}")
 
             print(dibujo[strikes])
             #print(master.__str__())

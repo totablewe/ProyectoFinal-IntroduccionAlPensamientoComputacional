@@ -1,3 +1,5 @@
+from os import read
+
 from Hangman import ahorcado
 import json
 import random
@@ -23,19 +25,23 @@ def main():
             case "1" | "facil" | "fácil":
                 palabra, pista = obtener_Palabras("ez")
                 dificultad = "FACIL"
+                ready = True
             
             case "2" | "medio" | "moderado" | "mediana" | "mediano":
                 palabra, pista = obtener_Palabras("mdm")
                 dificultad = "MEDIA"
+                ready = True
             
             case "3" | "dificil" | "difícil":
                 palabra, pista = obtener_Palabras("hrd")
                 dificultad = "DIFICIL"
+                ready = True
             
             case "4" | "secret" | "secreto":
                 palabra, pista = obtener_Palabras("secret")
                 dificultad = "ESPECIAL"
                 especial = True
+                ready = True
             
             case "x":
                 break
