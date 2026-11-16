@@ -46,11 +46,11 @@ def main():
             case "x":
                 break
 
-            case "\r":
-                print("Opcion invalida 1 ")
+           # case "\r":
+               # print("Opcion invalida 1 ")
 
             case _:
-                print("Opcion invalida 2")
+                print("Opcion invalida")
 
         #print(palabra,pista)
         #print(palabra, len(palabra))
