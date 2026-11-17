@@ -1,6 +1,7 @@
 from Array import array
 from Dibujos import escoger_Dibujo
 import Dibujos
+
 class ahorcado:
 
     def __init__(self, word : str, clue: str, special : bool, diff : str) -> None:
@@ -64,7 +65,7 @@ class ahorcado:
 
         lettr = list()
         wordz = list()
-        iterador = 0
+        #iterador = 0
         while strikes < intentos and victory == False :
             match = False
             print(f"=============Ahorcado categoria {self.__dificultad}==============\n    TIENES {strikes} STRIKES")
@@ -79,7 +80,7 @@ class ahorcado:
                 print("LETRAS EVALUADAS")
                 print(" ".join(lettr))
             if wordz:
-                print(f"PALABRAS EVALUADAS")
+                print("PALABRAS EVALUADAS")
                 print("".join(wordz))
             if strikes >= 3:
                 print(f"\n  PISTA: {self.__pista}\n")
