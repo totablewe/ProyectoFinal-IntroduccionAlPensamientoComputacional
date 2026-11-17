@@ -113,9 +113,6 @@ class ahorcado:
                         strikes = strikes + 1
 
         if victory == True:
-            print(f"\nFELICIDADES GANASTE\nAdivinaste la palbra {self.__palabra}")
+            print(f"\nFELICIDADES GANASTE\nAdivinaste la palbra {self.__palabra}\n\n")
         else:
-            print(f"\nMEJOR SUERTE LA PROXIMA\nTu palabra era { self.__palabra}")
-
-        
-
+            print(f"\nMEJOR SUERTE LA PROXIMA\nTu palabra era { self.__palabra}\n\n")
