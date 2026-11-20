@@ -18,6 +18,7 @@ def main():
         pista = None
         dificultad = None
         ready = False
+        puntuaciones = list()
 
         opc = input("==========AHORCADO==========\nSelecciona una dificultad o presiona x para salir\n  1)Fácil  2)Media  3)Dificil\n\n->")
         match opc.lower():
@@ -58,7 +59,9 @@ def main():
         #ahorcado(palabra, pista, especial, dificultad)
         if ready == True:
             play = ahorcado(palabra, pista, especial, dificultad)
-            play.jugar()
+            registro = play.jugar()
+            #puntuaciones.append(registro)
+            #print(puntuaciones)
 
 if __name__ == "__main__":
     main()

@@ -89,13 +89,27 @@ class ahorcado:
                 strikes = strikes + 1
         return strikes, victory
 
+    def asignarPuntos(self, strikes : int, dificultad : str) -> int: 
+        puntos = 0
+        if dificultad == "FACIL":
+            puntos =puntos + 10
+        elif dificultad == "MEDIA":
+            puntos =puntos + 20
+        else:
+            puntos =puntos + 40
 
-    def jugar(self) -> None:
+        if strikes == 0:
+            puntos = puntos + 15
+        elif strikes < 3:
+            puntos = puntos + 5 
+        return puntos
         
+
+    def jugar(self) -> dict: 
         CORRECTO = "\033[92m"
         INCORRECTO = "\033[91m"
         RESET = "\033[0m" 
-
+        
         dibujo = Dibujos.escoger_Dibujo(self.__catEspecial)
         intentos = len(dibujo)
         strikes = 0
@@ -129,6 +143,20 @@ class ahorcado:
                 strikes, victory = self.evaluarPalabra(CORRECTO, INCORRECTO, RESET, letra, wordz, strikes, victory)
 
         if victory == True:
-            print(f"\nFELICIDADES GANASTE\nAdivinaste la palbra {self.__palabra}\n\n")
+            puntos = self.asignarPuntos(strikes, self.__dificultad)
+            print(f"\nFELICIDADES GANASTE\nAdivinaste la palbra {self.__palabra} ganaste {puntos} puntos\n\n")
         else:
-            print(f"\nMEJOR SUERTE LA PROXIMA\nTu palabra era { self.__palabra}\n\n")
+            print(f"\nMEJOR SUERTE LA PROXIMA\nTu palabra era { self.__palabra} ganaste 0 puntos\n\n")
+            puntos = 0
+
+        
+        nombre = input("Ingresa el nombre de usuario a quien se le atribuiran los puntos\n->")
+        while not nombre:
+            nombre = input("Este campo no puede quedar vacio\nIngresa el nombre de usuario a quien se le atribuiran los puntos\n->")
+
+        registro = {
+            "Nombre" : nombre,
+            "Puntos" : puntos
+        }
+        return registro
+        
