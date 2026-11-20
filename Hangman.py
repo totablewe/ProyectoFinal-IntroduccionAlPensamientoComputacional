@@ -64,6 +64,23 @@ class ahorcado:
         if strikes >= 3:
             print(f"\n  PISTA: {self.__pista}\n")
 
+    def evaluarLetra(self, CORRECTO : str, INCORRECTO : str, RESET : str, letra : str, largoPalabra : int, master : array, user : array, letras : list, strikes : int, match : bool, victory : bool) -> tuple [int, bool]:
+        for i in range(largoPalabra):
+            if letra == master[i]:
+                match = True
+                user[i] = letra
+                if not any(letra == elemento.replace(CORRECTO, "").replace(RESET, "").replace(INCORRECTO, "") for elemento in letras):
+                    letras.append(f"{CORRECTO}{letra}{RESET}")
+                if all(user[j] == master[j] for j in range(largoPalabra)):
+                    victory = True
+                    break
+        if match == False:
+            if not any(letra == elemento.replace(CORRECTO, "").replace(RESET, "").replace(INCORRECTO, "") for elemento in letras):
+                letras.append(f"{INCORRECTO}{letra}{RESET}")
+                strikes = strikes + 1
+        return strikes, victory
+ 
+
     def jugar(self) -> None:
         
         CORRECTO = "\033[92m"
@@ -110,13 +127,13 @@ class ahorcado:
             """
             self.dibujarInterfaz(dibujo, user, lettr, wordz, strikes)
             letra = input("Ingresar una letra u oracion (si es una oracion se evalua toda la oración no letra por letra)\n  ->").strip()
-            
             # Verifica si el usuario no ingreso nada
             if not letra:
                 print("No se detecto ningun input. Ingresar letra u oracion")
             
             # Verifica si el usuario ingreso una sola letra
             elif len(letra) == 1:
+                """
                 for l in range(largo_Palabra):
                     if letra == master[l]:
                         match = True
@@ -129,7 +146,8 @@ class ahorcado:
                     if not any(letra == elemento.replace(CORRECTO, "").replace(RESET, "").replace(INCORRECTO, "") for elemento in lettr):
                         lettr.append(f"{INCORRECTO}{letra}{RESET}")
                         strikes=strikes+1
-
+                """
+                strikes, victory = self.evaluarLetra(CORRECTO, INCORRECTO, RESET, letra, largo_Palabra, master, user, lettr, strikes, match, victory)
            # Si se llega a este punto se considera que la variable letra fue una oracion 
             else:
                 if letra == self.__palabra:
