@@ -4,6 +4,7 @@ import Dibujos
 
 class ahorcado:
 
+# Metodo constructor
     def __init__(self, word : str, clue: str, special : bool, diff : str) -> None:
         self.__palabra = word
         self.__pista = clue
@@ -36,13 +37,38 @@ class ahorcado:
     def set_Dificultad(self, x : str) -> None:
         self.__dificultad = x
 
-# Funcion para jugar
+# Funciones para jugar
+
+    def crearMaster(self, largo : int) -> array:
+        master = array(largo)
+        for i in range(largo):
+            master[i] = self.__palabra[i]
+        return master
+
+    def crearUser(self, largo : int) -> array:
+        user = array(largo)
+        for i in range(largo):
+            user[i] = "_"
+        return user
+
+    def dibujarInterfaz(self, dibujo : list, user : array, letras : list, words : list, strikes : int) -> None:
+        print(f"=============Ahorcado categoria {self.__dificultad}==============\n    TIENES {strikes} STRIKES")
+        print(dibujo[strikes])
+        print(user.__str__())
+        if letras:
+            print("LETRAS EVALUADAS")
+            print(" ".join(letras))
+        if words:
+            print("PALABRAS EVALUADAS")
+            print(" ".join(words))
+        if strikes >= 3:
+            print(f"\n  PISTA: {self.__pista}\n")
 
     def jugar(self) -> None:
         
         CORRECTO = "\033[92m"
         INCORRECTO = "\033[91m"
-        RESET = "\033[0m"
+        RESET = "\033[0m" 
 
         dibujo = Dibujos.escoger_Dibujo(self.__catEspecial)
         intentos = len(dibujo)
@@ -55,26 +81,23 @@ class ahorcado:
         # USER: es donde se muestran las letras que el usuario ya lleno
         # LETTR: lista que guarda que letras ya han sido usadas
         # WORDZ: lista de palabras usadas
-        master = array(largo_Palabra)
+        """master = array(largo_Palabra)
         for i in range(largo_Palabra):
             master[i] = self.__palabra[i]
 
         user = array(largo_Palabra)
         for j in range(largo_Palabra):
             user[j] = "_"
-
+        """
+        master = self.crearMaster(largo_Palabra)
+        user = self.crearUser(largo_Palabra)
         lettr = list()
         wordz = list()
-        #iterador = 0
         while strikes < intentos and victory == False :
             match = False
+            """
             print(f"=============Ahorcado categoria {self.__dificultad}==============\n    TIENES {strikes} STRIKES")
-            # DEBUG
-            #iterador = iterador + 1 
-            #print(f"<<<DEBUG>>>\nIntentos {intentos} |Vicoria {victory} |Ciclos {iterador} |Palabra {self.__palabra} |Etapa del dibujo{strikes}")
-
             print(dibujo[strikes])
-            #print(master.__str__())
             print(user.__str__())
             if lettr:
                 print("LETRAS EVALUADAS")
@@ -84,7 +107,10 @@ class ahorcado:
                 print("".join(wordz))
             if strikes >= 3:
                 print(f"\n  PISTA: {self.__pista}\n")
+            """
+            self.dibujarInterfaz(dibujo, user, lettr, wordz, strikes)
             letra = input("Ingresar una letra u oracion (si es una oracion se evalua toda la oración no letra por letra)\n  ->").strip()
+            
             # Verifica si el usuario no ingreso nada
             if not letra:
                 print("No se detecto ningun input. Ingresar letra u oracion")
@@ -98,19 +124,19 @@ class ahorcado:
                         if not any(letra == elemento.replace(CORRECTO, "").replace(RESET, "").replace(INCORRECTO, "") for elemento in lettr): 
                             lettr.append(f"{CORRECTO}{letra}{RESET}")
                         if all(user[i] == master[i] for i in range(largo_Palabra)):
-                        #if user == master:
                             victory = True
                 if match == False:
                     if not any(letra == elemento.replace(CORRECTO, "").replace(RESET, "").replace(INCORRECTO, "") for elemento in lettr):
                         lettr.append(f"{INCORRECTO}{letra}{RESET}")
                         strikes=strikes+1
+
            # Si se llega a este punto se considera que la variable letra fue una oracion 
             else:
                 if letra == self.__palabra:
                     victory = True
                 else:
-                    if not any(letra == elemento.replace(CORRECTO, "").replace(RESET, "").replace(INCORRECTO, "").strip() for elemento in wordz):
-                        wordz.append(f"{INCORRECTO}{letra}{RESET} ")
+                    if not any(letra == elemento.replace(CORRECTO, "").replace(RESET, "").replace(INCORRECTO, "") for elemento in wordz):
+                        wordz.append(f"{INCORRECTO}{letra}{RESET}")
                         strikes = strikes + 1
 
         if victory == True:
