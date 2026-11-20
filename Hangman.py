@@ -80,6 +80,15 @@ class ahorcado:
                 strikes = strikes + 1
         return strikes, victory
  
+    def evaluarPalabra(self, CORRECTO : str, INCORRECTO : str, RESET : str, palabra : str, palabras : list, strikes : int, victory : bool) -> tuple [int, bool]:
+        if palabra == self.__palabra:
+            victory = True
+        else:
+            if not any(palabra == elemento.replace(CORRECTO, "").replace(RESET, "").replace(INCORRECTO, "") for elemento in palabras):
+                palabras.append(f"{INCORRECTO}{palabra}{RESET}")                    
+                strikes = strikes + 1
+        return strikes, victory
+
 
     def jugar(self) -> None:
         
@@ -150,12 +159,15 @@ class ahorcado:
                 strikes, victory = self.evaluarLetra(CORRECTO, INCORRECTO, RESET, letra, largo_Palabra, master, user, lettr, strikes, match, victory)
            # Si se llega a este punto se considera que la variable letra fue una oracion 
             else:
+                """
                 if letra == self.__palabra:
                     victory = True
                 else:
                     if not any(letra == elemento.replace(CORRECTO, "").replace(RESET, "").replace(INCORRECTO, "") for elemento in wordz):
                         wordz.append(f"{INCORRECTO}{letra}{RESET}")
                         strikes = strikes + 1
+                """
+                strikes, victory = self.evaluarPalabra(CORRECTO, INCORRECTO, RESET, letra, wordz, strikes, victory)
 
         if victory == True:
             print(f"\nFELICIDADES GANASTE\nAdivinaste la palbra {self.__palabra}\n\n")
