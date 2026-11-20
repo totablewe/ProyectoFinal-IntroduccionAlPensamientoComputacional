@@ -109,7 +109,7 @@ class ahorcado:
                 if letra == self.__palabra:
                     victory = True
                 else:
-                    if not any(letra == elemento.replace(CORRECTO, "").replace(RESET, "").replace(INCORRECTO, "") for elemento in wordz):
+                    if not any(letra == elemento.replace(CORRECTO, "").replace(RESET, "").replace(INCORRECTO, "").strip() for elemento in wordz):
                         wordz.append(f"{INCORRECTO}{letra}{RESET} ")
                         strikes = strikes + 1
 
