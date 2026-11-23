@@ -18,6 +18,11 @@ def usuario_Ingresado(tablero : list, nombre : str, puntos : int) -> bool:
                 return True
     return False
 
+def print_Tablero(lista : list)->None:
+    print(f"{'NOMBRE':<15} {'PUNTOS':<10}")
+    for elemento in lista:
+        print(f"{elemento["Nombre"]:<15} {elemento["Puntos"]:<10}")
+
 def main():
     puntuaciones = list()
     registro = dict()
@@ -52,7 +57,7 @@ def main():
                 especial = True
                 ready = True
             
-            case "x":
+            case "x" | ":q":
                 break
 
            # case "\r":
@@ -75,7 +80,8 @@ def main():
                 puntuaciones.append(registro)
                # print(f"Se agrego el registro {registro}\n{usuario_Ingresado(puntuaciones, nombre)}")
                 #print(f"Se encontro {nombre} en el tablero\n{usuario_Ingresado(puntuaciones, nombre)}")
-            print(f"TABLERO\n{puntuaciones}")
+            print("TABLERO")
+            print_Tablero(puntuaciones)
 
 
 if __name__ == "__main__":
