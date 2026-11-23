@@ -38,6 +38,7 @@ def main():
             
             case "0" | "tutorial":
                 print("COMING SOON")
+                print("=============================\n\n")
 
             case "1" | "facil" | "fácil":
                 palabra, pista = obtener_Palabras("ez")
@@ -57,10 +58,12 @@ def main():
             case "4" | "Tablero" | "puntuaciones":
                 print("TABLERO")
                 print_Tablero(puntuaciones)
-
+                print("=============================\n\n")
+            
             case "5" | "Ordenar":
                 print("AQUI PONDRIA MI ALGORITMO DE ORDENAMIENTO...\n SI TUVIERA UNO")
-
+                print("=============================\n\n")
+            
             case "86" | "secret" | "secreto":
                 palabra, pista = obtener_Palabras("secret")
                 dificultad = "ESPECIAL"
