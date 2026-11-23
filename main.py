@@ -33,9 +33,12 @@ def main():
         dificultad = None
         ready = False
 
-        opc = input("==========AHORCADO==========\nSelecciona una dificultad o presiona x para salir\n  1)Fácil  2)Media  3)Dificil\n\n->")
-        match opc.lower():
+        opc = input("==========AHORCADO==========\nSelecciona una dificultad o presiona x para salir\n  0)Como jugar  1)Fácil  2)Media  3)Dificil  4)Ver tablero  5)Ordenar tablero\n\n->").lower()
+        match opc:
             
+            case "0" | "tutorial":
+                print("COMING SOON")
+
             case "1" | "facil" | "fácil":
                 palabra, pista = obtener_Palabras("ez")
                 dificultad = "FACIL"
@@ -50,7 +53,14 @@ def main():
                 palabra, pista = obtener_Palabras("hrd")
                 dificultad = "DIFICIL"
                 ready = True
-            
+
+            case "4" | "Tablero" | "puntuaciones":
+                print("TABLERO")
+                print_Tablero(puntuaciones)
+
+            case "5" | "Ordenar":
+                print("AQUI PONDRIA MI ALGORITMO DE ORDENAMIENTO...\n SI TUVIERA UNO")
+
             case "86" | "secret" | "secreto":
                 palabra, pista = obtener_Palabras("secret")
                 dificultad = "ESPECIAL"
@@ -80,8 +90,8 @@ def main():
                 puntuaciones.append(registro)
                # print(f"Se agrego el registro {registro}\n{usuario_Ingresado(puntuaciones, nombre)}")
                 #print(f"Se encontro {nombre} en el tablero\n{usuario_Ingresado(puntuaciones, nombre)}")
-            print("TABLERO")
-            print_Tablero(puntuaciones)
+            #print("TABLERO")
+            #print_Tablero(puntuaciones)
 
 
 if __name__ == "__main__":
