@@ -105,7 +105,7 @@ class ahorcado:
         return puntos
         
 
-    def jugar(self) -> dict: 
+    def jugar(self) -> tuple[str, int]: 
         CORRECTO = "\033[92m"
         INCORRECTO = "\033[91m"
         RESET = "\033[0m" 
@@ -128,7 +128,7 @@ class ahorcado:
         while strikes < intentos and victory == False :
             match = False
             self.dibujarInterfaz(dibujo, user, lettr, wordz, strikes)
-            letra = input("Ingresar una letra u oracion (si es una oracion se evalua toda la oración no letra por letra)\n  ->").strip()
+            letra = input("Ingresar una letra u oracion (si es una oracion se evalua toda la oración no letra por letra)\n  ->").lower().strip()
             
             # Verifica si el usuario no ingreso nada
             if not letra:
@@ -153,10 +153,6 @@ class ahorcado:
         nombre = input("Ingresa el nombre de usuario a quien se le atribuiran los puntos\n->")
         while not nombre:
             nombre = input("Este campo no puede quedar vacio\nIngresa el nombre de usuario a quien se le atribuiran los puntos\n->")
-
-        registro = {
-            "Nombre" : nombre,
-            "Puntos" : puntos
-        }
-        return registro
+        
+        return nombre, puntos
         
