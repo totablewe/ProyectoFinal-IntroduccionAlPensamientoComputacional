@@ -1,5 +1,3 @@
-from os import read
-
 from Hangman import ahorcado
 import json
 import random
@@ -10,15 +8,25 @@ def obtener_Palabras(level) -> tuple[str,str]:
     seleccion = random.choice(data["words"])
     return seleccion["word"], seleccion["clue"]
 
+def usuario_Ingresado(tablero : list, nombre : str, puntos : int) -> bool:
+    if not tablero:
+        return False
+    else:
+        for registros in tablero:
+            if registros["Nombre"] == nombre:
+                registros["Puntos"] = registros["Puntos"]+puntos
+                return True
+    return False
 
 def main():
+    puntuaciones = list()
+    registro = dict()
     while True:
         especial = False
         palabra = None
         pista = None
         dificultad = None
         ready = False
-        puntuaciones = list()
 
         opc = input("==========AHORCADO==========\nSelecciona una dificultad o presiona x para salir\n  1)Fácil  2)Media  3)Dificil\n\n->")
         match opc.lower():
@@ -38,7 +46,7 @@ def main():
                 dificultad = "DIFICIL"
                 ready = True
             
-            case "4" | "secret" | "secreto":
+            case "86" | "secret" | "secreto":
                 palabra, pista = obtener_Palabras("secret")
                 dificultad = "ESPECIAL"
                 especial = True
@@ -59,9 +67,16 @@ def main():
         #ahorcado(palabra, pista, especial, dificultad)
         if ready == True:
             play = ahorcado(palabra, pista, especial, dificultad)
-            registro = play.jugar()
-            #puntuaciones.append(registro)
-            #print(puntuaciones)
+            nombre, puntos = play.jugar()
+            #print(f"TABLERO \n{puntuaciones}")
+            if usuario_Ingresado(puntuaciones, nombre, puntos) == False:
+                registro = {"Nombre" : nombre, 
+                            "Puntos" : puntos}
+                puntuaciones.append(registro)
+               # print(f"Se agrego el registro {registro}\n{usuario_Ingresado(puntuaciones, nombre)}")
+                #print(f"Se encontro {nombre} en el tablero\n{usuario_Ingresado(puntuaciones, nombre)}")
+            print(f"TABLERO\n{puntuaciones}")
+
 
 if __name__ == "__main__":
     main()
