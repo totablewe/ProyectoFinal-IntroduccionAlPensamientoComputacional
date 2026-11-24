@@ -150,7 +150,7 @@ class ahorcado:
             puntos = 0
 
         
-        nombre = input("Ingresa el nombre de usuario a quien se le atribuiran los puntos\n->")
+        nombre = input("Ingresa el nombre de usuario a quien se le atribuiran los puntos (case & space sensitive) \n->")
         while not nombre:
             nombre = input("Este campo no puede quedar vacio\nIngresa el nombre de usuario a quien se le atribuiran los puntos\n->")
         

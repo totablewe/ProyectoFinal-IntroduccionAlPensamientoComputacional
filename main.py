@@ -18,22 +18,18 @@ def usuario_Ingresado(tablero : list, nombre : str, puntos : int) -> bool:
                 return True
     return False
 
-
-
-
-# Plantilla para el sort
-def sort(lista : list) -> None:
+def sortdict(lista : list) -> None:
     n = len(lista)
     for i in range(n-1):
+        elemento = lista[i]
+        puntos = elemento["Puntos"]
         max_index = i
         for j in range(i+1, n):
-            if lista[j] > lista[max_index]:
+            tmpelemento = lista[j]
+            comppuntos = tmpelemento["Puntos"]
+            if comppuntos > puntos:
                 max_index = j
         lista[i], lista[max_index] = lista[max_index], lista[i]
-
-
-
-
 
 def print_Tablero(lista : list)->None:
     print(f"{'NOMBRE':<15} {'PUNTOS':<10}")
@@ -54,8 +50,9 @@ def main():
         match opc:
             
             case "0" | "tutorial":
+                print("\n=============================")
                 print("COMING SOON")
-                print("=============================\n\n")
+                print("=============================\n")
 
             case "1" | "facil" | "fácil":
                 palabra, pista = obtener_Palabras("ez")
@@ -73,13 +70,22 @@ def main():
                 ready = True
 
             case "4" | "Tablero" | "puntuaciones":
-                print("TABLERO")
-                print_Tablero(puntuaciones)
-                print("=============================\n\n")
+                print("\n=============================")
+                if not puntuaciones:
+                    print("Cunato vacio ...\nNingun Puntaje registrado hasta el momento")
+                else:
+                    print("TABLERO")
+                    print_Tablero(puntuaciones)
+                print("=============================\n")
             
             case "5" | "Ordenar":
-                print("AQUI PONDRIA MI ALGORITMO DE ORDENAMIENTO...\n SI TUVIERA UNO")
-                print("=============================\n\n")
+                print("\n=============================")
+                if not puntuaciones or len(puntuaciones) == 1:
+                    print("No hay nada que ordenar")
+                else:
+                    sortdict(puntuaciones)
+                    print("Los puntajes han sidor ordenados")
+                print("=============================\n")
             
             case "86" | "secret" | "secreto":
                 palabra, pista = obtener_Palabras("secret")
@@ -90,29 +96,17 @@ def main():
             case "x" | ":q":
                 break
 
-           # case "\r":
-               # print("Opcion invalida 1 ")
-
             case _:
                 print("Opcion invalida")
 
-        #print(palabra,pista)
-        #print(palabra, len(palabra))
-        
         #ahorcado(palabra, pista, especial, dificultad)
         if ready == True:
             play = ahorcado(palabra, pista, especial, dificultad)
             nombre, puntos = play.jugar()
-            #print(f"TABLERO \n{puntuaciones}")
             if usuario_Ingresado(puntuaciones, nombre, puntos) == False:
                 registro = {"Nombre" : nombre, 
                             "Puntos" : puntos}
                 puntuaciones.append(registro)
-               # print(f"Se agrego el registro {registro}\n{usuario_Ingresado(puntuaciones, nombre)}")
-                #print(f"Se encontro {nombre} en el tablero\n{usuario_Ingresado(puntuaciones, nombre)}")
-            #print("TABLERO")
-            #print_Tablero(puntuaciones)
-
 
 if __name__ == "__main__":
     main()
