@@ -18,6 +18,23 @@ def usuario_Ingresado(tablero : list, nombre : str, puntos : int) -> bool:
                 return True
     return False
 
+
+
+
+# Plantilla para el sort
+def sort(lista : list) -> None:
+    n = len(lista)
+    for i in range(n-1):
+        max_index = i
+        for j in range(i+1, n):
+            if lista[j] > lista[max_index]:
+                max_index = j
+        lista[i], lista[max_index] = lista[max_index], lista[i]
+
+
+
+
+
 def print_Tablero(lista : list)->None:
     print(f"{'NOMBRE':<15} {'PUNTOS':<10}")
     for elemento in lista:
