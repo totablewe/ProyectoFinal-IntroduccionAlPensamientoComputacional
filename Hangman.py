@@ -52,7 +52,7 @@ class ahorcado:
         return user
 
     def dibujarInterfaz(self, dibujo : list, user : array, letras : list, words : list, strikes : int) -> None:
-        print(f"=============Ahorcado categoria {self.__dificultad}==============\n    TIENES {strikes} STRIKES")
+        print(f"=============Ahorcado categoría {self.__dificultad}==============\n    TIENES {strikes} STRIKES")
         print(dibujo[strikes])
         print(user.__str__())
         if letras:
@@ -128,11 +128,11 @@ class ahorcado:
         while strikes < intentos and victory == False :
             match = False
             self.dibujarInterfaz(dibujo, user, lettr, wordz, strikes)
-            letra = input("Ingresar una letra u oracion (si es una oracion se evalua toda la oración no letra por letra)\n  ->").lower().strip()
+            letra = input("Ingresar una letra u oración (si es una oración, se evalua toda la oración no letra por letra)\n  ->").lower().strip()
             
             # Verifica si el usuario no ingreso nada
             if not letra:
-                print("No se detecto ningun input. Ingresar letra u oracion")
+                print("No se detectó ningún input. Ingresar letra u oración")
             
             # Verifica si el usuario ingreso una sola letra
             elif len(letra) == 1:
@@ -144,15 +144,15 @@ class ahorcado:
 
         if victory == True:
             puntos = self.asignarPuntos(strikes, self.__dificultad)
-            print(f"\nFELICIDADES GANASTE\nAdivinaste la palbra {self.__palabra} ganaste {puntos} puntos\n\n")
+            print(f"\nFELICIDADES GANASTE\nAdivinaste la palabra {self.__palabra} ganaste {puntos} puntos\n\n")
         else:
-            print(f"\nMEJOR SUERTE LA PROXIMA\nTu palabra era { self.__palabra} ganaste 0 puntos\n\n")
+            print(f"\nMEJOR SUERTE LA PRÓXIMA\nTu palabra era { self.__palabra} ganaste 0 puntos\n\n")
             puntos = 0
 
         
-        nombre = input("Ingresa el nombre de usuario a quien se le atribuiran los puntos (case & space sensitive) \n->")
+        nombre = input("Ingresa el nombre de usuario a quien se le atribuirán los puntos (case & space sensitive) \n->")
         while not nombre:
-            nombre = input("Este campo no puede quedar vacio\nIngresa el nombre de usuario a quien se le atribuiran los puntos\n->")
+            nombre = input("Este campo no puede quedar vacío\nIngresa el nombre de usuario a quién se le atribuirán los puntos\n->")
         
         return nombre, puntos
         

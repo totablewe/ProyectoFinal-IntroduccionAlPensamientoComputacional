@@ -46,7 +46,7 @@ def main():
         dificultad = None
         ready = False
 
-        opc = input("==========AHORCADO==========\nSelecciona una dificultad o presiona x para salir\n  1)Fácil  2)Media  3)Dificil  4)Ver tablero  5)Ordenar tablero\n\n->").lower()
+        opc = input("==========AHORCADO==========\nSelecciona una dificultad o presiona x para salir\n  1)Fácil  2)Media  3)Difícil  4)Ver tablero  5)Ordenar tablero\n\n->").lower()
         match opc:
             
             case "1" | "facil" | "fácil":
@@ -67,7 +67,7 @@ def main():
             case "4" | "Tablero" | "puntuaciones":
                 print("\n=============================")
                 if not puntuaciones:
-                    print("Cunato vacio ...\nNingun Puntaje registrado hasta el momento")
+                    print("Cuánto vacío ...\nNingún puntaje registrado hasta el momento")
                 else:
                     print("TABLERO")
                     print_Tablero(puntuaciones)
@@ -79,7 +79,7 @@ def main():
                     print("No hay nada que ordenar")
                 else:
                     sortdict(puntuaciones)
-                    print("Los puntajes han sidor ordenados")
+                    print("Los puntajes han sido ordenados")
                 print("=============================\n")
             
             case "86" | "secret" | "secreto":
@@ -89,10 +89,16 @@ def main():
                 ready = True
             
             case "x" | ":q":
+                print("\n=============================")
+                print("Saliendo")
+                print("Puntuaciones finales")
+                sortdict(puntuaciones)
+                print_Tablero(puntuaciones)
+                print("=============================\n")
                 break
 
             case _:
-                print("Opcion invalida")
+                print("Opcion inválida")
 
         #ahorcado(palabra, pista, especial, dificultad)
         if ready == True:
