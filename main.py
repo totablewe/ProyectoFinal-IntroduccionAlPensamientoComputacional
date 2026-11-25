@@ -46,14 +46,9 @@ def main():
         dificultad = None
         ready = False
 
-        opc = input("==========AHORCADO==========\nSelecciona una dificultad o presiona x para salir\n  0)Como jugar  1)Fácil  2)Media  3)Dificil  4)Ver tablero  5)Ordenar tablero\n\n->").lower()
+        opc = input("==========AHORCADO==========\nSelecciona una dificultad o presiona x para salir\n  1)Fácil  2)Media  3)Dificil  4)Ver tablero  5)Ordenar tablero\n\n->").lower()
         match opc:
             
-            case "0" | "tutorial":
-                print("\n=============================")
-                print("COMING SOON")
-                print("=============================\n")
-
             case "1" | "facil" | "fácil":
                 palabra, pista = obtener_Palabras("ez")
                 dificultad = "FACIL"
