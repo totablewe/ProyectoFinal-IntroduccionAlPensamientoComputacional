@@ -36,9 +36,20 @@ def print_Tablero(lista : list)->None:
     for elemento in lista:
         print(f"{elemento["Nombre"]:<15} {elemento["Puntos"]:<10}")
 
+def precargar_Tablero(lista : list, bandera : bool) -> None:
+    if bandera == True:
+        nombre = ["Italia", "Ali", "Daniel"]  
+        for i in range(3):
+            registro = {"Nombre" : nombre[i], 
+                        "Puntos" : random.randint(10,70)}
+            lista.append(registro)
+
+
+
 def main():
     puntuaciones = list()
     registro = dict()
+    precargar_Tablero(puntuaciones, True)
     while True:
         especial = False
         palabra = None
@@ -91,9 +102,12 @@ def main():
             case "x" | ":q":
                 print("\n=============================")
                 print("Saliendo")
-                print("Puntuaciones finales")
-                sortdict(puntuaciones)
-                print_Tablero(puntuaciones)
+                if not puntuaciones:
+                    print("No se registraron puntajes antes de salir")
+                else:
+                    print("Puntuaciones finales")
+                    sortdict(puntuaciones)
+                    print_Tablero(puntuaciones)
                 print("=============================\n")
                 break
 
