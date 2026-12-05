@@ -1,4 +1,4 @@
-def escoger_Dibujo(tipo : bool) -> list:
+def escoger_dibujo(tipo : bool) -> list:
     if tipo == False:
         dibujo = [
             """

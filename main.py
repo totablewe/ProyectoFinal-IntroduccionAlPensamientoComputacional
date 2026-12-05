@@ -2,13 +2,13 @@ from Hangman import ahorcado
 import json
 import random
 
-def obtener_Palabras(level) -> tuple[str,str]:
+def obtener_palabras(level) -> tuple[str,str]:
     with open(f"niveles/{level}.json", "r", encoding= "utf-8") as file:
         data = json.load(file)
     seleccion = random.choice(data["words"])
     return seleccion["word"], seleccion["clue"]
 
-def usuario_Ingresado(tablero : list, nombre : str, puntos : int) -> bool:
+def usuario_ingresado(tablero : list, nombre : str, puntos : int) -> bool:
     if not tablero:
         return False
     else:
@@ -18,7 +18,7 @@ def usuario_Ingresado(tablero : list, nombre : str, puntos : int) -> bool:
                 return True
     return False
 
-def sortdict(lista : list) -> None:
+def sort_dict(lista : list) -> None:
     n = len(lista)
     for i in range(n-1):
         elemento = lista[i]
@@ -31,12 +31,12 @@ def sortdict(lista : list) -> None:
                 max_index = j
         lista[i], lista[max_index] = lista[max_index], lista[i]
 
-def print_Tablero(lista : list)->None:
+def print_tablero(lista : list)->None:
     print(f"{'NOMBRE':<15} {'PUNTOS':<10}")
     for elemento in lista:
         print(f"{elemento["Nombre"]:<15} {elemento["Puntos"]:<10}")
 
-def precargar_Tablero(lista : list, bandera : bool) -> None:
+def precargar_tablero(lista : list, bandera : bool) -> None:
     if bandera == True:
         nombre = ["Italia", "Ali", "Daniel"]  
         for i in range(3):
@@ -49,7 +49,7 @@ def precargar_Tablero(lista : list, bandera : bool) -> None:
 def main():
     puntuaciones = list()
     registro = dict()
-    precargar_Tablero(puntuaciones, True)
+    precargar_tablero(puntuaciones, True)
     while True:
         especial = False
         palabra = None
@@ -61,17 +61,17 @@ def main():
         match opc:
             
             case "1" | "facil" | "fácil":
-                palabra, pista = obtener_Palabras("ez")
+                palabra, pista = obtener_palabras("ez")
                 dificultad = "FACIL"
                 ready = True
             
             case "2" | "medio" | "moderado" | "mediana" | "mediano":
-                palabra, pista = obtener_Palabras("mdm")
+                palabra, pista = obtener_palabras("mdm")
                 dificultad = "MEDIA"
                 ready = True
             
             case "3" | "dificil" | "difícil":
-                palabra, pista = obtener_Palabras("hrd")
+                palabra, pista = obtener_palabras("hrd")
                 dificultad = "DIFICIL"
                 ready = True
 
@@ -81,7 +81,7 @@ def main():
                     print("Cuánto vacío ...\nNingún puntaje registrado hasta el momento")
                 else:
                     print("TABLERO")
-                    print_Tablero(puntuaciones)
+                    print_tablero(puntuaciones)
                 print("=============================\n")
             
             case "5" | "Ordenar":
@@ -89,25 +89,25 @@ def main():
                 if not puntuaciones or len(puntuaciones) == 1:
                     print("No hay nada que ordenar")
                 else:
-                    sortdict(puntuaciones)
+                    sort_dict(puntuaciones)
                     print("Los puntajes han sido ordenados")
                 print("=============================\n")
             
             case "86" | "secret" | "secreto":
-                palabra, pista = obtener_Palabras("secret")
+                palabra, pista = obtener_palabras("secret")
                 dificultad = "ESPECIAL"
                 especial = True
                 ready = True
             
             case "x" | ":q":
                 print("\n=============================")
-                print("Saliendo")
+                print("Saliendo\n")
                 if not puntuaciones:
                     print("No se registraron puntajes antes de salir")
                 else:
                     print("Puntuaciones finales")
-                    sortdict(puntuaciones)
-                    print_Tablero(puntuaciones)
+                    sort_dict(puntuaciones)
+                    print_tablero(puntuaciones)
                 print("=============================\n")
                 break
 
@@ -118,7 +118,7 @@ def main():
         if ready == True:
             play = ahorcado(palabra, pista, especial, dificultad)
             nombre, puntos = play.jugar()
-            if usuario_Ingresado(puntuaciones, nombre, puntos) == False:
+            if usuario_ingresado(puntuaciones, nombre, puntos) == False:
                 registro = {"Nombre" : nombre, 
                             "Puntos" : puntos}
                 puntuaciones.append(registro)

@@ -1,6 +1,6 @@
 from Array import array
-from Dibujos import escoger_Dibujo
-import Dibujos
+from Dibujos import escoger_dibujo
+
 
 class ahorcado:
 
@@ -12,46 +12,46 @@ class ahorcado:
         self.__dificultad = diff
 
 # Metodos GET
-    def get_Palabra(self) -> str :
+    def get_palabra(self) -> str :
         return self.__palabra
 
-    def get_Pista(self) -> str :
+    def get_pista(self) -> str :
         return self.__pista
 
-    def get_Especial(self) -> bool :
+    def get_especial(self) -> bool :
         return self.__catEspecial
 
-    def get_Dificultad(self) -> str :
+    def get_dificultad(self) -> str :
         return self.__dificultad
 
 # Metodos SET
-    def set_Palabra(self, x : str) -> None:
+    def set_palabra(self, x : str) -> None:
         self.__palabra = x
     
-    def set_Pista(self, x : str) -> None:
+    def set_pista(self, x : str) -> None:
         self.__pista = x
 
-    def set_Especial(self, x : bool) -> None:
+    def set_especial(self, x : bool) -> None:
         self.__catEspecial = x
    
-    def set_Dificultad(self, x : str) -> None:
+    def set_dificultad(self, x : str) -> None:
         self.__dificultad = x
 
 # Funciones para jugar
 
-    def crearMaster(self, largo : int) -> array:
+    def crear_master(self, largo : int) -> array:
         master = array(largo)
         for i in range(largo):
             master[i] = self.__palabra[i]
         return master
 
-    def crearUser(self, largo : int) -> array:
+    def crear_user(self, largo : int) -> array:
         user = array(largo)
         for i in range(largo):
             user[i] = "_"
         return user
 
-    def dibujarInterfaz(self, dibujo : list, user : array, letras : list, words : list, strikes : int) -> None:
+    def dibujar_interfaz(self, dibujo : list, user : array, letras : list, words : list, strikes : int) -> None:
         print(f"=============Ahorcado categoría {self.__dificultad}==============\n    TIENES {strikes} STRIKES")
         print(dibujo[strikes])
         print(user.__str__())
@@ -64,7 +64,7 @@ class ahorcado:
         if strikes >= 3:
             print(f"\n  PISTA: {self.__pista}\n")
 
-    def evaluarLetra(self, CORRECTO : str, INCORRECTO : str, RESET : str, letra : str, largoPalabra : int, master : array, user : array, letras : list, strikes : int, match : bool, victory : bool) -> tuple [int, bool]:
+    def evaluar_letra(self, CORRECTO : str, INCORRECTO : str, RESET : str, letra : str, largoPalabra : int, master : array, user : array, letras : list, strikes : int, match : bool, victory : bool) -> tuple [int, bool]:
         for i in range(largoPalabra):
             if letra == master[i]:
                 match = True
@@ -80,7 +80,7 @@ class ahorcado:
                 strikes = strikes + 1
         return strikes, victory
  
-    def evaluarPalabra(self, CORRECTO : str, INCORRECTO : str, RESET : str, palabra : str, palabras : list, strikes : int, victory : bool) -> tuple [int, bool]:
+    def evaluar_palabra(self, CORRECTO : str, INCORRECTO : str, RESET : str, palabra : str, palabras : list, strikes : int, victory : bool) -> tuple [int, bool]:
         if palabra == self.__palabra:
             victory = True
         else:
@@ -89,7 +89,7 @@ class ahorcado:
                 strikes = strikes + 1
         return strikes, victory
 
-    def asignarPuntos(self, strikes : int, dificultad : str) -> int: 
+    def asignar_puntos(self, strikes : int, dificultad : str) -> int: 
         puntos = 0
         if dificultad == "FACIL":
             puntos =puntos + 10
@@ -110,7 +110,7 @@ class ahorcado:
         INCORRECTO = "\033[91m"
         RESET = "\033[0m" 
         
-        dibujo = Dibujos.escoger_Dibujo(self.__catEspecial)
+        dibujo = escoger_dibujo(self.__catEspecial)
         intentos = len(dibujo)
         strikes = 0
         victory = False
@@ -121,13 +121,13 @@ class ahorcado:
         # USER: es donde se muestran las letras que el usuario ya lleno
         # LETTR: lista que guarda que letras ya han sido usadas
         # WORDZ: lista de palabras usadas
-        master = self.crearMaster(largo_Palabra)
-        user = self.crearUser(largo_Palabra)
+        master = self.crear_master(largo_Palabra)
+        user = self.crear_user(largo_Palabra)
         lettr = list()
         wordz = list()
         while strikes < intentos and victory == False :
             match = False
-            self.dibujarInterfaz(dibujo, user, lettr, wordz, strikes)
+            self.dibujar_interfaz(dibujo, user, lettr, wordz, strikes)
             letra = input("Ingresar una letra u oración (si es una oración, se evalua toda la oración no letra por letra)\n  ->").lower().strip()
             
             # Verifica si el usuario no ingreso nada
@@ -136,14 +136,14 @@ class ahorcado:
             
             # Verifica si el usuario ingreso una sola letra
             elif len(letra) == 1:
-                strikes, victory = self.evaluarLetra(CORRECTO, INCORRECTO, RESET, letra, largo_Palabra, master, user, lettr, strikes, match, victory)
+                strikes, victory = self.evaluar_letra(CORRECTO, INCORRECTO, RESET, letra, largo_Palabra, master, user, lettr, strikes, match, victory)
            
             # Si se llega a este punto se considera que la variable letra fue una oracion 
             else:
-                strikes, victory = self.evaluarPalabra(CORRECTO, INCORRECTO, RESET, letra, wordz, strikes, victory)
+                strikes, victory = self.evaluar_palabra(CORRECTO, INCORRECTO, RESET, letra, wordz, strikes, victory)
 
         if victory == True:
-            puntos = self.asignarPuntos(strikes, self.__dificultad)
+            puntos = self.asignar_puntos(strikes, self.__dificultad)
             print(f"\nFELICIDADES GANASTE\nAdivinaste la palabra {self.__palabra} ganaste {puntos} puntos\n\n")
         else:
             print(f"\nMEJOR SUERTE LA PRÓXIMA\nTu palabra era { self.__palabra} ganaste 0 puntos\n\n")
